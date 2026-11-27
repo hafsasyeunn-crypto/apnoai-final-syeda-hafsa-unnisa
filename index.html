@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syehafu Café | Brewed for the Moment</title>
+<style>
+:root {
+  --bg: #100d0b;
+  --surface: #1c1511;
+  --bronze: #b87942;
+  --gold: #d6a56d;
+  --cream: #f5eee6;
+  --muted: #b9aaa0;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+body {
+  font-family: Georgia, serif;
+  background: var(--bg);
+  color: var(--cream);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+body.light-mode {
+  --bg: #f4eee7;
+  --surface: #fffaf4;
+  --cream: #211711;
+  --muted: #6e5d50;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px 7%;
+  background: rgba(16,13,11,.95);
+  border-bottom: 1px solid rgba(214,165,109,.2);
+  backdrop-filter: blur(14px);
+}
+body.light-mode .navbar {
+  background: rgba(244,238,231,.95);
+}
+.logo {
+  color: var(--gold);
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--cream);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.nav-links a:hover {
+  color: var(--gold);
+}
+.theme-toggle,
+.menu-toggle {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  background: transparent;
+  padding: 9px 13px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+.menu-toggle {
+  display: none;
+}
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  padding: 13px 27px;
+  background: linear-gradient(110deg,#b87942,#d6a56d);
+  color: #170f0a;
+  font-family: Arial,sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 3px;
+  transition: .3s;
+  box-shadow: 0 0 15px rgba(184,121,66,.3);
+}
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px var(--gold),
+              0 0 35px rgba(184,121,66,.6);
+}
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+/* HERO */
+.hero {
+  min-height: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 100px 7%;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.8)),
+    url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+  animation: zoom 20s infinite alternate;
+  z-index: -1;
+}
+.eyebrow {
+  color: var(--gold);
+  font-family: Arial,sans-serif;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: clamp(45px,8vw,85px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  animation: fadeUp 1s ease;
+}
+.hero h1 span {
+  color: var(--gold);
+  font-style: italic;
+}
+.hero p {
+  max-width: 600px;
+  margin: auto auto 30px;
+  color: #eee2d5;
+  font-family: Arial,sans-serif;
+  font-size: 16px;
+}
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+/* SECTIONS */
+section {
+  padding: 85px 7%;
+}
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+h2 {
+  font-size: clamp(34px,5vw,48px);
+  line-height: 1.2;
+  margin-bottom: 15px;
+}
+.gold {
+  color: var(--gold);
+}
+.section-heading p,
+.muted {
+  color: var(--muted);
+  font-family: Arial,sans-serif;
+}
+/* ABOUT */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  max-width: 1150px;
+  margin: auto;
+}
+.about-copy p {
+  color: var(--muted);
+  font-family: Arial,sans-serif;
+  margin-bottom: 20px;
+}
+.about-photo {
+  height: 450px;
+  overflow: hidden;
+}
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: photoZoom 15s infinite alternate;
+}
+/* MENU */
+.menu-section {
+  background: var(--surface);
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+  max-width: 1150px;
+  margin: auto;
+}
+.menu-card {
+  background: var(--bg);
+  border: 1px solid rgba(214,165,109,.2);
+  overflow: hidden;
+  transition: .3s;
+}
+.menu-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0,0,0,.4);
+}
+.menu-image {
+  height: 240px;
+  overflow: hidden;
+}
+.menu-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s;
+}
+.menu-card:hover img {
+  transform: scale(1.12);
+}
+.menu-info {
+  padding: 22px;
+}
+.menu-info h3 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.menu-info p {
+  color: var(--muted);
+  font-family: Arial,sans-serif;
+  font-size: 14px;
+}
+.price {
+  display: block;
+  color: var(--gold);
+  margin-top: 15px;
+  font-family: Arial,sans-serif;
+  font-weight: bold;
+}
+/* EXPERIENCE */
+.experience {
+  text-align: center;
+  background:
+    linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),
+    url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85")
+    center/cover fixed;
+}
+.experience p {
+  max-width: 650px;
+  margin: 20px auto 30px;
+  color: #eee2d5;
+  font-family: Arial,sans-serif;
+}
+/* REVIEWS */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+.review {
+  padding: 30px;
+  background: var(--surface);
+  border: 1px solid rgba(214,165,109,.2);
+}
+.stars {
+  color: var(--gold);
+  margin-bottom: 12px;
+  letter-spacing: 4px;
+}
+.review p {
+  color: var(--muted);
+  font-family: Arial,sans-serif;
+  font-style: italic;
+}
+.review strong {
+  display: block;
+  color: var(--gold);
+  margin-top: 18px;
+}
+/* CONTACT */
+.contact-section {
+  background: var(--surface);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+.contact-card {
+  padding: 28px;
+  text-align: center;
+  background: var(--bg);
+  border: 1px solid rgba(214,165,109,.2);
+}
+.contact-card .symbol {
+  color: var(--gold);
+  font-size: 30px;
+}
+.contact-card h3 {
+  margin: 10px 0;
+}
+.contact-card p {
+  color: var(--muted);
+  font-family: Arial,sans-serif;
+}
+.contact-card a {
+  color: var(--gold);
+}
+/* FOOTER */
+footer {
+  background: #090706;
+  text-align: center;
+  padding: 35px 7%;
+  color: #b9aaa0;
+  font-family: Arial,sans-serif;
+  font-size: 13px;
+}
+.footer-logo {
+  color: var(--gold);
+  font-family: Georgia,serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+/* WHATSAPP */
+.whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  background: #1e9e59;
+  color: white;
+  border-radius: 50%;
+  font-size: 25px;
+  box-shadow: 0 0 20px rgba(30,158,89,.5);
+  transition: .3s;
+}
+.whatsapp:hover {
+  transform: scale(1.15);
+}
+/* SCROLL ANIMATION */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .8s, transform .8s;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+@keyframes photoZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+/* MOBILE RESPONSIVE */
+@media(max-width:850px) {
+  .menu-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+  .nav-links {
+    gap: 12px;
+  }
+}
+@media(max-width:650px) {
+  .navbar {
+    padding: 15px 5%;
+  }
+  .logo {
+    font-size: 16px;
+    letter-spacing: 2px;
+  }
+  .menu-toggle {
+    display: inline-block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    padding: 20px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .hero {
+    min-height: 570px;
+  }
+  section {
+    padding: 65px 6%;
+  }
+  .about-grid,
+  .review-grid,
+  .contact-grid,
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-photo {
+    height: 330px;
+  }
+  .experience {
+    background-attachment: scroll;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#home" class="logo">SYEHAFU CAFÉ</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div>
+    <button class="theme-toggle" id="themeToggle">
+      ☀ Light Mode
+    </button>
+    <button class="menu-toggle" id="menuToggle">
+      ☰
+    </button>
+  </div>
+</nav>
+<!-- HERO -->
+<header class="hero" id="home">
+  <div>
+    <div class="eyebrow">
+      An Elevated Coffee Experience
+    </div>
+    <h1>
+      Where Every Sip<br>
+      Feels <span>Extraordinary.</span>
+    </h1>
+    <p>
+      Discover exceptional coffee, handcrafted flavours
+      and beautiful moments at Syehafu Café.
+    </p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn">Explore Our Menu</a>
+      <a href="#about" class="btn btn-outline">Our Story</a>
+    </div>
+  </div>
+</header>
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-copy reveal">
+      <div class="eyebrow">Our Philosophy</div>
+      <h2>
+        A Little Escape.<br>
+        <span class="gold">A Lot of Soul.</span>
+      </h2>
+      <p>
+        At Syehafu Café, coffee is more than a drink.
+        It is a ritual, a pause in a busy day and a
+        reason to come together.
+      </p>
+      <p>
+        From carefully prepared espresso to freshly
+        baked treats, every detail is designed to
+        make your visit special.
+      </p>
+      <a href="#contact" class="btn">Visit Our Café</a>
+    </div>
+    <div class="about-photo reveal">
+      <img
+        src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1100&q=85"
+        alt="Barista preparing coffee">
+    </div>
+  </div>
+</section>
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Made With Passion</div>
+    <h2>
+      Our <span class="gold">Signature Menu</span>
+    </h2>
+    <p>
+      Carefully crafted favourites for every coffee mood.
+    </p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card reveal">
+      <div class="menu-image">
+        <img
+          src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85"
+          alt="Espresso coffee">
+      </div>
+      <div class="menu-info">
+        <h3>Velvet Espresso</h3>
+        <p>
+          Bold espresso with a rich aroma and
+          a smooth, lasting finish.
+        </p>
+        <span class="price">₹180</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image">
+        <img
+          src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85"
+          alt="Iced latte">
+      </div>
+      <div class="menu-info">
+        <h3>Midnight Iced Latte</h3>
+        <p>
+          Chilled espresso blended with creamy
+          milk over ice.
+        </p>
+        <span class="price">₹220</span>
+      </div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-image">
+        <img
+          src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85"
+          alt="Fresh croissants">
+      </div>
+      <div class="menu-info">
+        <h3>Golden Croissant</h3>
+        <p>
+          Buttery, flaky layers baked until
+          perfectly golden.
+        </p>
+        <span class="price">₹160</span>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="reveal">
+    <div class="eyebrow">
+      The Syehafu Experience
+    </div>
+    <h2>
+      Good Coffee. Great Company.
+      <span class="gold">Beautiful Moments.</span>
+    </h2>
+    <p>
+      Step away from the rush, settle into your
+      favourite corner and let the aroma of
+      freshly brewed coffee set the mood.
+    </p>
+    <a href="#contact" class="btn">
+      Find Your Way Here
+    </a>
+  </div>
+</section>
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Kind Words</div>
+    <h2>
+      Love Served <span class="gold">Fresh.</span>
+    </h2>
+    <p>
+      A little appreciation makes every cup even better.
+    </p>
+  </div>
+  <div class="review-grid">
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>
+        "Beautiful atmosphere, lovely coffee and
+        the perfect place to catch up with friends.
+        I would happily come back."
+      </p>
+      <strong>— A Happy Guest</strong>
+    </div>
+    <div class="review reveal">
+      <div class="stars">★★★★★</div>
+      <p>
+        "The coffee is smooth, the pastries are
+        delicious and every detail feels thoughtfully
+        put together."
+      </p>
+      <strong>— A Coffee Lover</strong>
+    </div>
+  </div>
+</section>
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-heading reveal">
+    <div class="eyebrow">Come Say Hello</div>
+    <h2>
+      Your Table <span class="gold">Is Waiting.</span>
+    </h2>
+    <p>
+      For a coffee break, a catch-up or a little treat,
+      we'd love to see you.
+    </p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <div class="symbol">☎</div>
+      <h3>Call Us</h3>
+      <p>
+        <a href="tel:+919347348817">
+          +91 9347348817
+        </a>
+      </p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="symbol">✉</div>
+      <h3>WhatsApp</h3>
+      <p>
+        <a href="https://wa.me/919347348817"
+           target="_blank">
+          Message Our Café
+        </a>
+      </p>
+    </div>
+    <div class="contact-card reveal">
+      <div class="symbol">⌖</div>
+      <h3>Visit Us</h3>
+      <p>
+        Hyderabad, Telangana, India<br>
+        Exact address coming soon
+      </p>
+    </div>
+  </div>
+  <p class="muted" style="text-align:center;margin-top:25px;">
+    Open Daily · 8:00 AM – 10:00 PM
+  </p>
+</section>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    SYEHAFU CAFÉ
+  </div>
+  <p>
+    Brewed for the moment. Made to be remembered.
+  </p>
+  <p style="margin-top:12px;">
+    © 2026 Syehafu Café. All rights reserved.
+  </p>
+  <p style="margin-top:10px;font-size:12px;">
+    Crafted with passion.
+  </p>
+</footer>
+<!-- WHATSAPP BUTTON -->
+<a
+  class="whatsapp"
+  href="https://wa.me/919347348817"
+  target="_blank"
+  aria-label="WhatsApp">
+  ✆
+</a>
+<!-- JAVASCRIPT -->
+<script>
+// DARK AND LIGHT MODE
+const themeToggle =
+document.getElementById("themeToggle");
+themeToggle.addEventListener("click", function() {
+  document.body.classList.toggle("light-mode");
+  const isLight =
+  document.body.classList.contains("light-mode");
+  themeToggle.textContent =
+  isLight ? "☾ Dark Mode" : "☀ Light Mode";
+});
+// MOBILE NAVIGATION
+const menuToggle =
+document.getElementById("menuToggle");
+const navLinks =
+document.getElementById("navLinks");
+menuToggle.addEventListener("click", function() {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent =
+  navLinks.classList.contains("open") ? "✕" : "☰";
+});
+// CLOSE MENU AFTER CLICKING A LINK
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", function() {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+// SCROLL REVEAL ANIMATION
+const revealItems =
+document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  revealItems.forEach(item => {
+    observer.observe(item);
+  });
+} else {
+  revealItems.forEach(item => {
+    item.classList.add("visible");
+  });
+}
+</script>
+</body>
+</html>
